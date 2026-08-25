@@ -67,3 +67,12 @@ sudo ./install.sh
 gsettings set org.mate.screensaver idle-activation-enabled false
 gsettings set org.mate.screensaver lock-enabled false
 ```
+
+## References & Tutorials
+For a deep dive into the architecture, dual-GPU routing, and troubleshooting (such as Podman CDI issues and NVIDIA DRM modesetting), please refer to the advanced documentation:
+
+- 📖 **[Advanced Architecture & Troubleshooting Guide](docs/architecture_and_troubleshooting.md)** (English)
+
+**Author's Original Blog Posts (Korean / 🇰🇷):**
+- [Sunshine을 사용한 headless Linux의 원격 데스크탑 설정](https://velog.io/@elder-node/Sunshine%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%9C-headless-Linux%EC%9D%98-%EC%9B%90%EA%B2%A9-%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91-%EC%84%A4%EC%A0%95)
+- [Podman 컨테이너 환경에서 NVIDIA 그래픽 라이브러리 사용](https://velog.io/@elder-node/Podman-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-NVIDIA-%EA%B7%B8%EB%9E%98%ED%94%BD-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%82%AC%EC%9A%A9)
