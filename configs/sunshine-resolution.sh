@@ -10,14 +10,22 @@ if [ -z "$SUNSHINE_CLIENT_WIDTH" ] || [ -z "$SUNSHINE_CLIENT_HEIGHT" ]; then
 fi
 
 export DISPLAY=:99
-TARGET_RES="${SUNSHINE_CLIENT_WIDTH}x${SUNSHINE_CLIENT_HEIGHT}_60.00"
-
-# Find if mode exists, if not, create it using cvt
-if ! xrandr | grep -q "$TARGET_RES"; then
-    MODE_LINE=$(cvt $SUNSHINE_CLIENT_WIDTH $SUNSHINE_CLIENT_HEIGHT 60 | grep Modeline | cut -d ' ' -f 3-)
-    xrandr --newmode "$TARGET_RES" $MODE_LINE
-    xrandr --addmode DFP-0 "$TARGET_RES"
+OUTPUT=$(xrandr | awk '/ connected/{print $1; exit}')
+if [ -z "$OUTPUT" ]; then
+    OUTPUT="DFP-0"
 fi
 
-# Apply the resolution
-xrandr --output DFP-0 --mode "$TARGET_RES"
+BASE_RES="${SUNSHINE_CLIENT_WIDTH}x${SUNSHINE_CLIENT_HEIGHT}"
+if xrandr | grep -qE "^[[:space:]]+${BASE_RES}[[:space:]]"; then
+    xrandr --output "$OUTPUT" --mode "$BASE_RES"
+    exit 0
+fi
+
+TARGET_RES="${BASE_RES}_60.00"
+if ! xrandr | grep -q "$TARGET_RES"; then
+    MODE_LINE=$(cvt -r "$SUNSHINE_CLIENT_WIDTH" "$SUNSHINE_CLIENT_HEIGHT" 60 | grep Modeline | cut -d ' ' -f 3-)
+    xrandr --newmode "$TARGET_RES" $MODE_LINE
+    xrandr --addmode "$OUTPUT" "$TARGET_RES"
+fi
+
+xrandr --output "$OUTPUT" --mode "$TARGET_RES"
